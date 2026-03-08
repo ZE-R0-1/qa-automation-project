@@ -1,0 +1,28 @@
+name: QA 자동화 테스트
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Python 설정
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: 라이브러리 설치
+      run: pip install selenium pytest pytest-html
+
+    - name: Chrome 설치
+      uses: browser-actions/setup-chrome@v1
+
+    - name: 테스트 실행
+      run: python -m pytest tests/ -v --headless
