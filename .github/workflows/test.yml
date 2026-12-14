@@ -26,3 +26,9 @@ jobs:
 
     - name: 테스트 실행
       run: python -m pytest tests/ -v --headless
+    - name: 실패 스크린샷 업로드
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: failure-reports
+        path: reports/

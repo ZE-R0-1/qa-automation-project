@@ -14,3 +14,6 @@ assets/
 Thumbs.db
 .idea/
 .vscode/
+
+# 실패 스크린샷
+reports/
