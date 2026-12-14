@@ -9,6 +9,14 @@ def pytest_addoption(parser):
 @pytest.fixture
 def driver(request):
     options = Options()
+    # 연습 사이트의 공개 비밀번호로 로그인하면 Chrome이 "비밀번호 유출" 경고 창을 띄워
+    # 클릭을 막을 수 있으므로, 테스트 브라우저에서는 비밀번호 관리 기능을 끈다.
+    options.add_experimental_option("prefs", {
+        "credentials_enable_service": False,
+        "profile.password_manager_enabled": False,
+        "profile.password_manager_leak_detection": False,
+    })
+    options.add_argument("--disable-features=PasswordLeakDetection,PasswordManagerOnboarding")
     if request.config.getoption("--headless"):
         options.add_argument("--headless")
         options.add_argument("--no-sandbox")
