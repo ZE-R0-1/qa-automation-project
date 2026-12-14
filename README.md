@@ -5,7 +5,7 @@ Selenium과 Pytest를 활용한 웹 자동화 테스트 및 Postman을 활용한
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![Selenium](https://img.shields.io/badge/Selenium-4.x-green)
 ![Pytest](https://img.shields.io/badge/Pytest-9.0-yellow)
-![CI](https://github.com/ZE-R0-1/qa-automation-project/actions/workflows/test.yml/badge.svg)
+![CI](https://github.com/judeinit/qa-automation-project/actions/workflows/test.yml/badge.svg)
 
 ---
 

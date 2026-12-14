@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 테스트 리포트
+report*.html
+assets/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
