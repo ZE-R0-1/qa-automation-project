@@ -1,6 +1,8 @@
+import pytest
 from pages.login_page import LoginPage
 
 # 정상 로그인 테스트
+@pytest.mark.smoke
 def test_login_success(driver):
     page = LoginPage(driver)
     page.open()

@@ -1,3 +1,4 @@
+import pytest
 from pages.login_page import LoginPage
 from pages.inventory_page import InventoryPage
 from pages.cart_page import CartPage
@@ -10,6 +11,7 @@ def login(driver):
     page.click_login()
 
 # 상품 목록이 6개인지 확인
+@pytest.mark.smoke
 def test_product_count(driver):
     login(driver)
     inventory = InventoryPage(driver)

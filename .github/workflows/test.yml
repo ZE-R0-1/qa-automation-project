@@ -1,14 +1,22 @@
 name: QA 자동화 테스트
 
+# 토스 QA 글의 "스모크 → 회귀" 구조를 적용했다.
+# - push / PR: 핵심 기능만 빠르게 확인하는 스모크 테스트
+# - 매일 오전 9시(한국 시간) / 수동 실행: 전체 회귀 테스트
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SUITE: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'regression' || 'smoke' }}
 
     steps:
     - uses: actions/checkout@v4
@@ -19,16 +27,22 @@ jobs:
         python-version: '3.11'
 
     - name: 라이브러리 설치
-      run: pip install selenium pytest pytest-html
+      run: pip install -r requirements.txt
 
     - name: Chrome 설치
       uses: browser-actions/setup-chrome@v1
 
-    - name: 테스트 실행
-      run: python -m pytest tests/ -v --headless
-    - name: 실패 스크린샷 업로드
-      if: failure()
+    - name: 스모크 테스트 실행
+      if: env.SUITE == 'smoke'
+      run: python -m pytest -m smoke -v --headless --html=reports/report.html --self-contained-html
+
+    - name: 회귀 테스트 실행 (전체)
+      if: env.SUITE == 'regression'
+      run: python -m pytest -v --headless --html=reports/report.html --self-contained-html
+
+    - name: 테스트 리포트 업로드
+      if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: failure-reports
+        name: ${{ env.SUITE }}-report
         path: reports/
