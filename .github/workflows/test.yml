@@ -35,11 +35,11 @@ jobs:
 
     - name: 스모크 테스트 실행
       if: env.SUITE == 'smoke'
-      run: python -m pytest -m smoke -v --headless --html=reports/report.html --self-contained-html
+      run: python -m pytest -m smoke -v --headless --durations=10 --html=reports/report.html --self-contained-html
 
     - name: 회귀 테스트 실행 (전체)
       if: env.SUITE == 'regression'
-      run: python -m pytest -v --headless --html=reports/report.html --self-contained-html
+      run: python -m pytest -v --headless --durations=10 --html=reports/report.html --self-contained-html
 
     - name: 테스트 리포트 업로드
       if: always()
