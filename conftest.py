@@ -23,7 +23,7 @@ def driver(request):
         options.add_argument("--disable-dev-shm-usage")
     
     driver = webdriver.Chrome(options=options)
-    driver.implicitly_wait(5)
+    # 암묵적 대기는 쓰지 않는다. 기다리기는 pages/base_page.py의 명시적 대기로 한다.
     yield driver
     
     keep_open = request.config.getoption("--keep-open")
